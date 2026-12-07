@@ -36,16 +36,15 @@ curl https://api.shinapi.com/v1/search \
 A query holds at most 512 characters.
 `max_results` is 8 when left out and at most 32.
 A passage left out by `exclude_domains` or `exclude_text` is passed over for the next, so a search may return fewer.
-With `include_domains`, a search reads the passages of the sites named alone, and `out_of_scope` says they hold nothing on it.
+With `include_domains`, a search reads the passages of the sites named alone, and returns no result where they hold nothing on it.
 
 ## Response
 
 | Field | Type | Required | What it is |
 | --- | --- | --- | --- |
-| `outcome` | `"answered" \| "no_match_in_scope" \| "out_of_scope"` | yes | answered: passages follow. no_match_in_scope: no passage answers the query as it was asked: the index holds its words, or the hint says how to ask again. out_of_scope: the index holds nothing on the question. |
-| `hint` | `"ask_in_japanese" \| null` | yes | How to ask again where the search can tell, or null. ask_in_japanese: the query is a sentence in another language and found nothing, and only pages written in Japanese are indexed: ask again in Japanese. |
-| `incomplete` | `boolean` | yes | True when a part of the index could not be reached in time: a passage may be missing, and an outcome other than answered is not final. |
-| `results` | `object[]` | yes | One result a document, the best first. |
+| `results` | `object[]` | yes | One result a document, the best first, or none where nothing answers the query. |
+| `hint` | `"ask_in_japanese" \| null` | yes | How to ask again where the search found nothing and can tell why, or null. ask_in_japanese: the query is a sentence in another language, and only pages written in Japanese are indexed: ask again in Japanese. |
+| `incomplete` | `boolean` | yes | True when a part of the index could not be reached in time: a result may be missing, and asking again may find it. |
 | `request_id` | `string` | yes | This request's id. Name it when you write to us about a search. |
 
 ## A result
