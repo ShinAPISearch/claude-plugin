@@ -1,0 +1,41 @@
+{
+  "name": "shinapi",
+  "displayName": "ShinAPI",
+  "version": "0.1.0",
+  "icon": "./.claude-plugin/icon.png",
+  "description": "Search Japanese web pages. Write the query in Japanese whatever language the user asks in, and answer in the user's language. Cite each result's url and show its attribution. On out_of_scope, use a general web search.",
+  "author": {
+    "name": "ShinAPI",
+    "url": "https://shinapi.com"
+  },
+  "homepage": "https://docs.shinapi.com",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "japan",
+    "japanese",
+    "rag",
+    "mcp"
+  ],
+  "documentationUrl": "https://docs.shinapi.com",
+  "privacyPolicyUrl": "https://shinapi.com/en/privacy/",
+  "termsOfServiceUrl": "https://shinapi.com/en/terms/",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "ShinAPI key",
+      "description": "A key from https://console.shinapi.com, which every search is paid from.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "shinapi": {
+      "type": "http",
+      "url": "https://api.shinapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}

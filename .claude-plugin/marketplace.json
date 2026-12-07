@@ -1,0 +1,15 @@
+{
+  "name": "shinapi",
+  "description": "ShinAPI's plugin: search Japanese web pages from Claude.",
+  "owner": {
+    "name": "ShinAPI",
+    "email": "support@shinapi.com"
+  },
+  "plugins": [
+    {
+      "name": "shinapi",
+      "source": "./",
+      "description": "Search Japanese web pages. Write the query in Japanese whatever language the user asks in, and answer in the user's language. Cite each result's url and show its attribution. On out_of_scope, use a general web search."
+    }
+  ]
+}
