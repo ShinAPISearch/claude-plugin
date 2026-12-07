@@ -1,6 +1,6 @@
 # ShinAPI for Claude Code
 
-Search Japanese web pages. Write the query in Japanese whatever language the user asks in, and answer in the user's language. Cite each result's url and show its attribution. On out_of_scope, use a general web search.
+Search Japanese web pages. Returns passages with their URLs and credit lines.
 
 This plugin gives Claude the `search` tool of ShinAPI's MCP server at https://api.shinapi.com/mcp, and the `shinapi` skill,
 which tells it when to search and what to do with each outcome. Claude Code asks for a key when the plugin is

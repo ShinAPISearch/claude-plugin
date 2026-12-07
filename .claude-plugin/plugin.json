@@ -1,14 +1,16 @@
 {
   "name": "shinapi",
   "displayName": "ShinAPI",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "./.claude-plugin/icon.png",
-  "description": "Search Japanese web pages. Write the query in Japanese whatever language the user asks in, and answer in the user's language. Cite each result's url and show its attribution. On out_of_scope, use a general web search.",
+  "description": "Search Japanese web pages. Returns passages with their URLs and credit lines.",
   "author": {
     "name": "ShinAPI",
     "url": "https://shinapi.com"
   },
   "homepage": "https://docs.shinapi.com",
+  "repository": "https://github.com/ShinAPISearch/claude-plugin",
+  "supportUrl": "mailto:support@shinapi.com",
   "license": "MIT",
   "keywords": [
     "search",
