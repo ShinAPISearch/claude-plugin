@@ -5,7 +5,7 @@ description: "Use for facts about Japan, or anything Japanese sources cover, tha
 
 # ShinAPI
 
-Search Japanese web pages. Write the query in Japanese whatever language the user asks in, and answer in the user's language. Cite each result's url and show its attribution. On out_of_scope, use a general web search.
+Search Japanese web pages. Write the query in Japanese whatever language the user asks in.
 
 ## Ask
 
@@ -47,16 +47,6 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `incomplete` | `boolean` | yes | True when a part of the index could not be reached in time: a passage may be missing, and an outcome other than answered is not final. |
 | `results` | `object[]` | yes | The passages, the best first. |
 | `request_id` | `string` | yes | This request's id. Name it when you write to us about a search. |
-
-Act on the outcome:
-
-- `answered`: answer from the passages alone. Cite each one's `url`, and show its `attribution` wherever its
-  `text` is shown.
-- `no_match_in_scope`: no passage answers the query as it was asked. Where `hint` is `ask_in_japanese`, the
-  query was a sentence in another language: ask again in Japanese. Otherwise the sources hold the question's
-  words and no passage says it: ask again in other words, or say the sources do not say it, and do not guess.
-- `out_of_scope`: ShinAPI indexes nothing on it. Ask a general web search instead.
-- `incomplete` true: a part of the index did not answer in time. Ask again before concluding.
 
 ## A result
 
