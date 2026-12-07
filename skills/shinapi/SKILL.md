@@ -12,7 +12,7 @@ Search Japanese web pages. Write the query in Japanese whatever language the use
 Every search takes a key, sent as `Authorization: Bearer $SHINAPI_KEY`, and costs $0.001.
 A search that answers with an error costs nothing.
 
-As an MCP tool: `search` at `https://api.shinapi.com/mcp`, over Streamable HTTP, with the same header.
+As an MCP tool: `japanese_web_search` at `https://api.shinapi.com/mcp`, over Streamable HTTP, with the same header.
 
 Over HTTP:
 

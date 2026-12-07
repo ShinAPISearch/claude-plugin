@@ -2,7 +2,7 @@
 
 Search Japanese web pages. Returns passages with their URLs and credit lines.
 
-This plugin gives Claude the `search` tool of ShinAPI's MCP server at https://api.shinapi.com/mcp, and the `shinapi` skill,
+This plugin gives Claude the `japanese_web_search` tool of ShinAPI's MCP server at https://api.shinapi.com/mcp, and the `shinapi` skill,
 which tells it when to search and what each outcome means. Claude Code asks for a key when the plugin is
 enabled and keeps it in the system's credential store. Get one at https://console.shinapi.com.
 
