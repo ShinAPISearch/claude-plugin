@@ -28,7 +28,7 @@ curl https://api.shinapi.com/v1/search \
 | Field | Type | Required | What it is |
 | --- | --- | --- | --- |
 | `query` | `string` | yes | Search query in Japanese. Translate the user's question; keep names such as NISA or iPhone as written. |
-| `max_results` | `integer` | no | The most passages to return. |
+| `max_results` | `integer` | no | The most results to return, one a document. |
 | `include_domains` | `string[]` | no | Sites to search alone, each a host such as nta.go.jp: only passages of that host or of a host under it are returned. A suffix many sites share, such as go.jp or co.jp, names no one site and is refused. Where a site holds more passages than one search reads of it, the search says it is incomplete. |
 | `exclude_domains` | `string[]` | no | Sites to leave out, each a host such as example.co.jp: no passage of that host or of a host under it is returned. |
 | `exclude_text` | `string[]` | no | Phrases to leave out: no passage whose title or text holds one is returned, whatever its width or case. |
@@ -45,7 +45,7 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `outcome` | `"answered" \| "no_match_in_scope" \| "out_of_scope"` | yes | answered: passages follow. no_match_in_scope: no passage answers the query as it was asked: the index holds its words, or the hint says how to ask again. out_of_scope: the index holds nothing on the question. |
 | `hint` | `"ask_in_japanese" \| null` | yes | How to ask again where the search can tell, or null. ask_in_japanese: the query is a sentence in another language and found nothing, and only pages written in Japanese are indexed: ask again in Japanese. |
 | `incomplete` | `boolean` | yes | True when a part of the index could not be reached in time: a passage may be missing, and an outcome other than answered is not final. |
-| `results` | `object[]` | yes | The passages, the best first. |
+| `results` | `object[]` | yes | One result a document, the best first. |
 | `request_id` | `string` | yes | This request's id. Name it when you write to us about a search. |
 
 ## A result
@@ -59,11 +59,12 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `author` | `string \| null` | yes | Who wrote the document, as the publisher names them, or null when it names no one. |
 | `image` | `string (uri) \| null` | yes | The image the publisher shows the document by, or null when it gives none. |
 | `favicon` | `string (uri) \| null` | yes | The icon of the publisher's site, or null where it was not read. |
-| `last_changed_at` | `string (date)` | yes | The date its text was last seen to change. |
+| `last_changed_at` | `string (date)` | yes | The date our reads first found the document's text as it is now, not a date the publisher gives: that is published_at. |
 | `licence` | `"pdl-1.0" \| "gjstu-2.0" \| "cc-by-4.0" \| "cc0-1.0" \| "publisher-terms"` | yes | The terms the passage is published under: an open licence the source is known to publish under, or publisher-terms when the publisher's own terms apply. |
 | `attribution` | `string` | yes | The credit line. Show it wherever the passage is shown. |
-| `score` | `number \| null` | yes | How far the passage answers the question, as a model that read both scored it. null where none did: the passage is past the first 16 found, or the model did not answer in time. |
-| `text` | `string` | yes | The passage as published, in Markdown. |
+| `score` | `number \| null` | yes | How far text answers the question, as a model that read both scored it. null where none did: the passage is past the first 16 found, or the model did not answer in time. |
+| `text` | `string` | yes | The passage that answers best, as published, in Markdown. |
+| `more_text` | `string \| null` | yes | Another passage of the same document, the next best found, as published, in Markdown, or null where none was. |
 
 ## Errors
 
