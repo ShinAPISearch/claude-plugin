@@ -55,16 +55,14 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `title` | `string` | yes | The document's title. |
 | `url` | `string (uri)` | yes | Where the publisher serves the document. |
 | `publisher` | `string` | yes | Who published it, as the publisher names its own site, or its host where it does not. |
-| `published_at` | `string (date) \| null` | yes | The date the publisher gives the document, or null when it gives none. |
+| `published_date` | `string (date) \| null` | yes | The date the publisher gives the document, or null when it gives none. |
 | `author` | `string \| null` | yes | Who wrote the document, as the publisher names them, or null when it names no one. |
 | `image` | `string (uri) \| null` | yes | The image the publisher shows the document by, or null when it gives none. |
 | `favicon` | `string (uri) \| null` | yes | The icon of the publisher's site, or null where it was not read. |
-| `last_changed_at` | `string (date)` | yes | The date our reads first found the document's text as it is now, not a date the publisher gives: that is published_at. |
-| `licence` | `"pdl-1.0" \| "gjstu-2.0" \| "cc-by-4.0" \| "cc0-1.0" \| "publisher-terms"` | yes | The terms the passage is published under: an open licence the source is known to publish under, or publisher-terms when the publisher's own terms apply. |
-| `attribution` | `string` | yes | The credit line. Show it wherever the passage is shown. |
-| `score` | `number \| null` | yes | How far text answers the question, as a model that read both scored it. null where none did: the passage is past the first 16 found, or the model did not answer in time. |
-| `text` | `string` | yes | The passage that answers best, as published, in Markdown. |
-| `more_text` | `string \| null` | yes | Another passage of the same document, the next best found, as published, in Markdown, or null where none was. |
+| `license` | `"pdl-1.0" \| "gjstu-2.0" \| "cc-by-4.0" \| "cc0-1.0" \| "publisher-terms"` | yes | The terms the content is published under: an open license the source is known to publish under, or publisher-terms when the publisher's own terms apply. |
+| `attribution` | `string` | yes | The credit line. Show it wherever the content is shown. |
+| `score` | `number \| null` | yes | How far the first passage of content answers the question, as a model that read both scored it. null where none did: the passage is past the first 16 found, or the model did not answer in time. |
+| `content` | `string` | yes | The passages of the document that answer best, the best first, as published, in Markdown, each apart from the next by a line of [...]. |
 
 ## Errors
 
@@ -91,7 +89,7 @@ With `include_domains`, a search reads the passages of the sites named alone, an
   keep a name such as NISA or iPhone as it is written, and answer the user in their own language.
 - The order of `results` is the ranking. A `score` is null where no model read the passage, and says how
   far a passage reads like an answer, not that it is one.
-- ShinAPI writes no answer of its own: every `text` is the publisher's words.
+- ShinAPI writes no answer of its own: every `content` is the publisher's words.
 
 ## Resources
 
