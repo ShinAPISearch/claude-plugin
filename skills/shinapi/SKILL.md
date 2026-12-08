@@ -60,7 +60,7 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `favicon` | `string (uri) \| null` | yes | The icon of the publisher's site, or null where it was not read. |
 | `license` | `"pdl-1.0" \| "gjstu-2.0" \| "cc-by-4.0" \| "cc0-1.0" \| "publisher-terms"` | yes | The terms the content is published under: an open license the source is known to publish under, or publisher-terms when the publisher's own terms apply. |
 | `attribution` | `string` | yes | The credit line. Show it wherever the content is shown. |
-| `score` | `number \| null` | yes | How far the first passage of content answers the question, as a model that read both scored it. null where none did: the passage is past the first 16 found, or the model did not answer in time. |
+| `score` | `number \| null` | yes | How far the first passage of content answers the question, from 0 to 1, or null where it was not scored. |
 | `content` | `string` | yes | The passages of the document that answer best, the best first, as published, in Markdown, each apart from the next by a line of [...]. |
 
 ## Errors
