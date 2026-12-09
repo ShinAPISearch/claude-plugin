@@ -1,4 +1,4 @@
-# ShinAPI for Claude Code
+# ShinAPI for Claude Code and Antigravity
 
 Search Japanese web pages. Returns passages with their URLs and credit lines.
 
@@ -13,9 +13,18 @@ enabled and keeps it in the system's credential store. Get one at https://consol
 /plugin install shinapi@shinapi
 ```
 
+## Antigravity
+
+```
+agy plugin install https://github.com/ShinAPISearch/claude-plugin
+```
+
+Antigravity gives its agent the same tool and skill. It needs no key: the first search opens ShinAPI's sign-in, and
+the searches are charged to the workspace you allow.
+
 ## What it sends
 
-Each search sends its query and options, with the key, to https://api.shinapi.com/mcp, and is charged to the key's workspace. The plugin
+Each search sends its query and options, with the key or sign-in, to https://api.shinapi.com/mcp, and is charged to its workspace. The plugin
 runs nothing on your machine: it holds no hook, command or script. The privacy policy is at https://shinapi.com/en/privacy/.
 
 Read the docs at https://docs.shinapi.com.

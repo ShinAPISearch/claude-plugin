@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "shinapi": {
+      "serverUrl": "https://api.shinapi.com/mcp"
+    }
+  }
+}

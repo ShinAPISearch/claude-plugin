@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "shinapi",
+  "displayName": "ShinAPI",
+  "version": "0.1.0",
+  "description": "Search Japanese web pages. Returns passages with their URLs and credit lines.",
+  "logo": ".claude-plugin/icon.png",
+  "author": {
+    "name": "ShinAPI",
+    "email": "support@shinapi.com",
+    "url": "https://shinapi.com"
+  },
+  "homepage": "https://docs.shinapi.com",
+  "repository": "https://github.com/ShinAPISearch/claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "japan",
+    "japanese",
+    "rag",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Use ShinAPI: what does nta.go.jp say about the furusato nozei limit?",
+    "Use ShinAPI: what is Tokyo's minimum wage now?",
+    "ShinAPIで調べて：インボイス登録の手続き"
+  ]
+}
