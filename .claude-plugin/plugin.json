@@ -1,7 +1,7 @@
 {
   "name": "shinapi",
   "displayName": "ShinAPI",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "icon": "./.claude-plugin/icon.png",
   "description": "Search Japanese web pages. Returns their URLs, with short excerpts and credit lines.",
   "author": {

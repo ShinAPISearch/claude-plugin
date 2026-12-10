@@ -75,7 +75,7 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | --- | --- | --- |
 | 400 | `invalid_request` | The body is not JSON, or a field is missing or out of range. The error names it. |
 | 401 | `unauthorized` | The key is missing, unknown, revoked or past its expiry. |
-| 402 | `payment_required` | The workspace's balance is spent, or the key has spent its cap for the month. Top up or raise the cap in the console. |
+| 402 | `payment_required` | The workspace's balance is spent, or the workspace or the key has spent its cap for the month. Top up or raise the cap in the console. |
 | 403 | `forbidden` | The workspace is suspended. |
 | 429 | `rate_limited` | Too many searches at once. Retry-After says how many seconds to wait. |
 | 404 | `not_found` | The path is not served. |
