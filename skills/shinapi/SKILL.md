@@ -1,6 +1,6 @@
 ---
 name: shinapi
-description: "Use for facts about Japan, or anything Japanese sources cover, that may be newer than your training, whatever language the user asks in. Searches Japanese web pages and returns passages with their URLs and credit lines. Write the query in Japanese."
+description: "Use for facts about Japan, or anything Japanese sources cover, that may be newer than your training, whatever language the user asks in. Searches Japanese web pages and returns their URLs, with short excerpts and credit lines. Write the query in Japanese."
 ---
 
 # ShinAPI
@@ -29,8 +29,8 @@ curl https://api.shinapi.com/v1/search \
 | --- | --- | --- | --- |
 | `query` | `string` | yes | Search query in Japanese. Translate the user's question; keep names such as NISA or iPhone as written. |
 | `max_results` | `integer` | no | The most results to return, one a document. |
-| `include_domains` | `string[]` | no | Sites to search alone, each a host such as nta.go.jp: only passages of that host or of a host under it are returned. A suffix many sites share, such as go.jp or co.jp, names no one site and is refused. Where a site holds more passages than one search reads of it, the search says it is incomplete. |
-| `exclude_domains` | `string[]` | no | Sites to leave out, each a host such as example.co.jp: no passage of that host or of a host under it is returned. |
+| `include_domains` | `string[]` | no | Sites to search alone, each a host such as nta.go.jp: only pages of that host or of a host under it are returned. A suffix many sites share, such as go.jp or co.jp, names no one site and is refused. Where a site holds more passages than one search reads of it, the search says it is incomplete. |
+| `exclude_domains` | `string[]` | no | Sites to leave out, each a host such as example.co.jp: no page of that host or of a host under it is returned. |
 | `exclude_text` | `string[]` | no | Phrases to leave out: no passage whose title or text holds one is returned, whatever its width or case. |
 
 A query holds at most 512 characters.
@@ -60,8 +60,8 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `favicon` | `string (uri) \| null` | yes | The icon of the publisher's site, or null where it was not read. |
 | `license` | `"pdl-1.0" \| "gjstu-2.0" \| "cc-by-4.0" \| "cc0-1.0" \| "publisher-terms"` | yes | The terms the content is published under: an open license the source is known to publish under, or publisher-terms when the publisher's own terms apply. |
 | `attribution` | `string` | yes | The credit line. Show it wherever the content is shown. |
-| `score` | `number \| null` | yes | How far the first passage of content answers the question, from 0 to 1, or null where it was not scored. |
-| `content` | `string` | yes | The passages of the document that answer best, the best first, as published, in Markdown, each apart from the next by a line of [...]. |
+| `score` | `number \| null` | yes | How far the passage content is taken from answers the question, from 0 to 1, or null where it was not scored. |
+| `content` | `string` | yes | A short excerpt of the page, as published, in Markdown, where it answers best: at most 256 characters. |
 
 ## Errors
 
@@ -88,7 +88,7 @@ With `include_domains`, a search reads the passages of the sites named alone, an
   keep a name such as NISA or iPhone as it is written, and answer the user in their own language.
 - The order of `results` is the ranking. A `score` is null where no model read the passage, and says how
   far a passage reads like an answer, not that it is one.
-- ShinAPI writes no answer of its own: every `content` is the publisher's words.
+- ShinAPI writes no answer of its own: every `content` is a short excerpt of the publisher's page.
 
 ## Resources
 
