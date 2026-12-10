@@ -1,6 +1,6 @@
 ---
 name: shinapi
-description: "Use for facts about Japan, or anything Japanese sources cover, that may be newer than your training, whatever language the user asks in. Searches Japanese web pages and returns their URLs, with short excerpts and credit lines. Write the query in Japanese."
+description: "Use for facts about Japan, or anything Japanese sources cover, that may be newer than your training, whatever language the user asks in. Searches Japanese web pages and returns their URLs, each with a short excerpt. Write the query in Japanese."
 ---
 
 # ShinAPI
@@ -59,7 +59,7 @@ With `include_domains`, a search reads the passages of the sites named alone, an
 | `image` | `string (uri) \| null` | yes | The image the publisher shows the document by, or null when it gives none. |
 | `favicon` | `string (uri) \| null` | yes | The icon of the publisher's site, or null where it was not read. |
 | `license` | `"pdl-1.0" \| "gjstu-2.0" \| "cc-by-4.0" \| "cc0-1.0" \| "publisher-terms"` | yes | The terms the content is published under: an open license the source is known to publish under, or publisher-terms when the publisher's own terms apply. |
-| `attribution` | `string` | yes | The credit line. Show it wherever the content is shown. |
+| `attribution` | `string` | yes | The page's source. Show it wherever the content is shown. |
 | `score` | `number \| null` | yes | How far the passage content is taken from answers the question, from 0 to 1, or null where it was not scored. |
 | `content` | `string` | yes | A short excerpt of the page, as published, in Markdown, where it answers best: at most 256 characters. |
 
