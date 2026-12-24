@@ -1,7 +1,7 @@
 {
   "name": "shinapi",
   "displayName": "ShinAPI",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "icon": "./.claude-plugin/icon.png",
   "description": "Japanese web search for AI agents. Returns relevant pages with excerpts and sources.",
   "author": {

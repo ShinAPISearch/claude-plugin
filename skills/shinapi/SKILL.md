@@ -75,12 +75,12 @@ Give `start_date` or `end_date` only where the user asks about a time: many page
 
 | Status | `code` | When |
 | --- | --- | --- |
-| 400 | `invalid_request` | The body is not JSON, or a field is missing or out of range. The error names it. |
+| 400 | `invalid_request` | The body is not JSON, a field is missing or out of range, or what is asked cannot be done. The error says which. |
 | 401 | `unauthorized` | The key is missing, unknown, revoked or past its expiry. |
 | 402 | `payment_required` | The workspace's balance is spent, or the workspace or the key has spent its cap for the month. Top up or raise the cap in the console. |
-| 403 | `forbidden` | The workspace is suspended. |
+| 403 | `forbidden` | The workspace is suspended, or keeps no data and asks for a monitor. |
 | 429 | `rate_limited` | Too many searches at once. Retry-After says how many seconds to wait. |
-| 404 | `not_found` | The path is not served. |
+| 404 | `not_found` | The path is not served, or the workspace has no monitor or run of that id. |
 | 500 | `internal` | The search failed on our side. |
 | 503 | `unavailable` | No part of the index could be reached. Ask again. |
 
